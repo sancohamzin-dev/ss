@@ -1,13 +1,37 @@
-module Arithmetic =
-    let add = function
-        | (a: float, b: float) -> a + b
+function validateOperands(a, b) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        return "Ошибка: нужно ввести два числа.";
+    }
+    if (a < 0 || b < 0) {
+        return "Ошибка: отрицательные значения не допускаются.";
+    }
+    return null;
+}
 
-    let subtract = function
-        | (a: float, b: float) -> a - b
+function add(a, b) {
+    const error = validateOperands(a, b);
+    if (error) return error;
+    return a + b;
+}
 
-    let multiply = function
-        | (a: float, b: float) -> a * b
+function subtract(a, b) {
+    const error = validateOperands(a, b);
+    if (error) return error;
+    if (a < b) return "Ошибка: результат не может быть отрицательным.";
+    return a - b;
+}
 
-    let divide = function
-        | (a: float, b: float) when b = 0.0 -> Error "Division by zero is not allowed."
-        | (a: float, b: float) -> Ok (a / b)
+function multiply(a, b) {
+    const error = validateOperands(a, b);
+    if (error) return error;
+    return a * b;
+}
+
+function divide(a, b) {
+    const error = validateOperands(a, b);
+    if (error) return error;
+    if (b === 0) return "Ошибка: делить на ноль нельзя.";
+    return a / b;
+}
+
+module.exports = { add, subtract, multiply, divide };
